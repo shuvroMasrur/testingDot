@@ -138,7 +138,7 @@ function createApp({ env = process.env, decide = liveDecision } = {}) {
   });
 }
 
-if (require.main === module || global.PhusionPassenger) {
+if (require.main === module) {
   createApp().listen(process.env.PORT || 3000);
 }
 module.exports = { createApp, requestDecision, recommendation, MODEL };

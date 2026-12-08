@@ -79,7 +79,7 @@ test('Passenger startup loads the module and listens', () => {
     'let invoked = false;',
     'Server.prototype.listen = function () { invoked = true; return this; };',
     'global.PhusionPassenger = {};',
-    'require("./app.js");',
+    'require("./start.js");',
     'if (!invoked) process.exit(1);',
   ].join(' ')], { cwd: __dirname, timeout: 3000 });
 });

@@ -71,3 +71,15 @@ test('upstream error does not pretend to be a model answer or a fixture', async 
   assert.match(output, /did not complete/);
   assert.doesNotMatch(output, /fake-key|Live Gemini result|Offline example, not a model result/);
 });
+
+test('Passenger startup loads the module and listens', () => {
+  const { execFileSync } = require('node:child_process');
+  execFileSync(process.execPath, ['-e', [
+    'const { Server } = require("node:http");',
+    'let invoked = false;',
+    'Server.prototype.listen = function () { invoked = true; return this; };',
+    'global.PhusionPassenger = {};',
+    'require("./app.js");',
+    'if (!invoked) process.exit(1);',
+  ].join(' ')], { cwd: __dirname, timeout: 3000 });
+});

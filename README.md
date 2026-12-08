@@ -23,3 +23,5 @@ python decision_demo.py --live
 ```
 
 Live integration follows the [official Google Decisions API codelab](https://codelabs.developers.google.com/getting-started-with-gemini-decisions-api). The unit tests use a fake client; passing them does not confirm live API access.
+
+For the hosted browser version, see the [deployment guide](DEPLOYMENT.md).
